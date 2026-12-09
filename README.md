@@ -28,4 +28,4 @@ Les identifiants ne sont jamais écrits dans le code : ils sont saisis dans l'ad
 - Projet de démonstration : à tester avec le numéro de test fourni par Meta avant toute utilisation en production.
 
 ## Auteur
-Andry Mahefa Razakaharitsimba
+Andry Mahefa Razakaharitsimba Devman
