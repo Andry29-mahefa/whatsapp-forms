@@ -2,8 +2,8 @@
 /**
  * Plugin Name: WhatsApp Forms
  * Description: Ajoute un formulaire de contact dont les soumissions sont envoyées automatiquement sur le WhatsApp de l'administrateur via l'API WhatsApp Business (Meta Cloud API).
- * Version: 1.2.0
- * Author: Vous
+ * Version: 1.0.2
+ * Author: RAZAKAHARITSIMBA ANDRY MAHEFA
  * Text Domain: whatsapp-forms
  */
 
