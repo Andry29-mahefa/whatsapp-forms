@@ -1,0 +1,156 @@
+.waf-form {
+    max-width: 480px;
+    margin: 0 auto;
+}
+
+.waf-form .waf-field {
+    margin-bottom: 16px;
+}
+
+.waf-form label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.waf-form input[type="text"],
+.waf-form textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+.waf-form button {
+    background: #25D366;
+    color: #fff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.waf-form button:hover {
+    background: #1ebe5b;
+}
+
+.waf-form button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.waf-response {
+    font-size: 14px;
+    margin-top: 10px;
+}
+
+.waf-response.success {
+    color: #1ebe5b;
+}
+
+.waf-response.error {
+    color: #d63638;
+}
+
+.waf-form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+    box-sizing: border-box;
+    background: #fff;
+}
+
+/* Bouton flottant + panneau (click to chat) */
+#waf-bubble-widget {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 99999;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#waf-bubble-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #25D366;
+    border: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+}
+
+#waf-bubble-button:hover {
+    transform: scale(1.06);
+}
+
+#waf-bubble-panel {
+    position: absolute;
+    bottom: 76px;
+    right: 0;
+    width: 320px;
+    max-width: calc(100vw - 48px);
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    transform-origin: bottom right;
+    transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+#waf-bubble-panel.waf-hidden {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+    pointer-events: none;
+}
+
+.waf-panel-header {
+    background: #25D366;
+    color: #fff;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.waf-panel-header button {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0;
+}
+
+.waf-panel-body {
+    padding: 16px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.waf-panel-body .waf-form {
+    max-width: none;
+    margin: 0;
+}
+
+@media (max-width: 480px) {
+    #waf-bubble-widget {
+        bottom: 16px;
+        right: 16px;
+    }
+    #waf-bubble-panel {
+        width: calc(100vw - 32px);
+    }
+}
