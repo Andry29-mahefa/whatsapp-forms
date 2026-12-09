@@ -20,5 +20,11 @@ Plugin WordPress qui envoie les soumissions de formulaire directement sur le Wha
 ## Sécurité
 Les identifiants ne sont jamais écrits dans le code : ils sont saisis dans l'administration et stockés dans les options WordPress.
 
+
+## Limites connues
+- L'envoi utilise un message texte : WhatsApp n'accepte ce type de message que dans la fenêtre de 24 h après la dernière réponse du destinataire. Hors de cette fenêtre, un modèle de message (template) approuvé par Meta est nécessaire. Son intégration est prévue.
+- Pas encore de protection anti-spam (champ honeypot et limite par IP prévus).
+- Projet de démonstration : à tester avec le numéro de test fourni par Meta avant toute utilisation en production.
+
 ## Auteur
 Andry Mahefa Razakaharitsimba
