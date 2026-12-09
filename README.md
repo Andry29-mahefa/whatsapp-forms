@@ -19,6 +19,7 @@ Plugin WordPress qui envoie les soumissions de formulaire directement sur le Wha
 
 ## Sécurité
 Les identifiants ne sont jamais écrits dans le code : ils sont saisis dans l'administration et stockés dans les options WordPress.
+- Protection anti-spam : champ piège (honeypot) et limite de 5 envois par heure et par IP
 
 
 ## Limites connues

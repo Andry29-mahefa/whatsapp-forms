@@ -47,6 +47,10 @@ class WAF_Form_Handler {
         ?>
         <form id="<?php echo esc_attr( $id_prefix ); ?>-whatsapp-form" class="waf-form">
             <input type="hidden" name="waf_form_id" value="<?php echo esc_attr( $form_id ); ?>">
+            <p class="waf-hp" aria-hidden="true">
+                <label for="<?php echo esc_attr( $id_prefix ); ?>_website"><?php esc_html_e( 'Ne pas remplir ce champ', 'whatsapp-forms' ); ?></label>
+                <input type="text" id="<?php echo esc_attr( $id_prefix ); ?>_website" name="waf_website" tabindex="-1" autocomplete="off">
+            </p>
             <?php foreach ( $fields as $key => $field ) : ?>
                 <?php if ( empty( $field['enabled'] ) ) : continue; endif; ?>
                 <p class="waf-field">
@@ -125,6 +129,21 @@ class WAF_Form_Handler {
      */
     public function handle_submission() {
         check_ajax_referer( 'waf_form_nonce', 'nonce' );
+
+                // Anti-spam 1 : champ piège rempli = robot, on répond "succès" sans rien envoyer.
+        if ( ! empty( $_POST['waf_website'] ) ) {
+            wp_send_json_success( array( 'message' => get_option( 'waf_success_message', __( 'Merci, votre message a bien été envoyé !', 'whatsapp-forms' ) ) ) );
+        }
+
+        // Anti-spam 2 : 5 envois maximum par heure et par adresse IP.
+        $ip    = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
+        $key   = 'waf_rl_' . md5( $ip );
+        $count = (int) get_transient( $key );
+
+        if ( $count >= 5 ) {
+            wp_send_json_error( array( 'message' => __( 'Trop de demandes. Réessayez dans une heure.', 'whatsapp-forms' ) ) );
+        }
+        set_transient( $key, $count + 1, HOUR_IN_SECONDS );
 
         $form_id = isset( $_POST['waf_form_id'] ) ? (int) $_POST['waf_form_id'] : 0;
         $fields  = $form_id ? WAF_Form_CPT::get_fields( $form_id ) : WAF_Form_CPT::default_fields();
